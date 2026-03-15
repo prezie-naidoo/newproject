@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is Real? — A Metaphysical Inquiry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #060608;
+    --deep: #0d0d14;
+    --panel: #11111a;
+    --border: #1e1e2e;
+    --muted: #2a2a3e;
+    --dim: #4a4a6a;
+    --mid: #7a7a9a;
+    --silver: #b0b0c8;
+    --light: #dddde8;
+    --white: #f0f0f5;
+    --gold: #c8a84b;
+    --gold-dim: #8a6e2a;
+    --red: #c84040;
+    --blue: #4080c8;
+    --glow: rgba(200, 168, 75, 0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--light);
+    font-family: 'Courier Prime', monospace;
+    line-height: 1.8;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* SCANLINES */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(6,6,8,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(200,168,75,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, rgba(64,128,200,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(200,64,64,0.03) 0%, transparent 60%);
+  }
+
+  .hero-circle {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,168,75,0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  .hero-circle:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    border-color: rgba(200,168,75,0.12);
+    animation-delay: -2s;
+  }
+
+  .hero-circle:nth-child(3) {
+    width: 200px;
+    height: 200px;
+    border-color: rgba(200,168,75,0.18);
+    animation-delay: -4s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.6; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-style: italic;
+    color: var(--mid);
+    margin-top: 2rem;
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 2.5rem auto;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-question {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.8rem);
+    letter-spacing: 0.3em;
+    color: var(--silver);
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 2s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.3; transform: scaleY(0.5); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 6rem 0;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-body {
+    font-size: 1rem;
+    color: var(--silver);
+    max-width: 720px;
+    line-height: 2;
+  }
+
+  /* INTRO QUESTION BLOCK */
+  .question-block {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 3rem;
+    margin: 4rem 0;
+    position: relative;
+  }
+
+  .question-block::before {
+    content: '?';
+    position: absolute;
+    top: -1px;
+    right: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(200,168,75,0.06);
+    line-height: 1;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  /* THEORY CARDS */
+  .theories-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 4rem 0;
+    background: var(--border);
+  }
+
+  .theory-card {
+    background: var(--deep);
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .theory-card:hover { background: var(--panel); }
+
+  .theory-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent-color), transparent);
+  }
+
+  .theory-card.materialism { --accent-color: var(--gold); }
+  .theory-card.dualism { --accent-color: var(--blue); }
+
+  .theory-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    line-height: 1;
+  }
+
+  .theory-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .theory-card.materialism .theory-tag {
+    color: var(--gold);
+    border-color: var(--gold-dim);
+  }
+
+  .theory-card.dualism .theory-tag {
+    color: var(--blue);
+    border-color: rgba(64,128,200,0.4);
+  }
+
+  .theory-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .theory-philosopher {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .theory-def {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--silver);
+    border-left: 2px solid var(--muted);
+    padding-left: 1.2rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .theory-body {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 2;
+  }
+
+  .theory-key {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .theory-key-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .theory-key-text {
+    font-size: 0.85rem;
+    color: var(--silver);
+  }
+
+  /* TRUMAN SHOW SECTION */
+  .truman-section {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .truman-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .film-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.1em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .film-title span { color: var(--gold); }
+
+  .film-meta {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  .film-synopsis {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--mid);
+    margin-top: 1.5rem;
+    line-height: 1.8;
+  }
+
+  .connections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+  }
+
+  .connection-card {
+    background: var(--black);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .connection-card:hover { background: var(--deep); }
+
+  .connection-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .connection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .connection-theory {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .connection-body {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.9;
+  }
+
+  /* QUOTE BLOCKS */
+  .quote-banner {
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(200,168,75,0.04) 0%, transparent 70%);
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: rgba(200,168,75,0.15);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--white);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  cite {
+    display: block;
+    font-family: 'Courier Prime', monospace;
+    font-style: normal;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1.5rem;
+  }
+
+  /* ANALYSIS TABLE */
+  .analysis-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+  }
+
+  .analysis-table th {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-align: left;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--gold-dim);
+    background: var(--deep);
+  }
+
+  .analysis-table td {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--silver);
+    vertical-align: top;
+    line-height: 1.8;
+  }
+
+  .analysis-table tr:hover td { background: var(--deep); }
+
+  .analysis-table td:first-child {
+    color: var(--white);
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    white-space: nowrap;
+    width: 200px;
+  }
+
+  .tag-gold {
+    background: rgba(200,168,75,0.1);
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--gold-dim);
+    display: inline-block;
+    margin-top: 0.3rem;
+  }
+
+  .tag-blue {
+    background: rgba(64,128,200,0.1);
+    color: var(--blue);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(64,128,200,0.3);
+    display: inline-block;
+    margin-top: 0.3rem;
+  }
+
+  /* CONCLUSION */
+  .conclusion-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conclusion-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(200,168,75,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .conclusion-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  .conclusion-card {
+    background: var(--deep);
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .conclusion-verdict {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .conclusion-stance {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .conclusion-body {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.9;
+  }
+
+  /* WORKS CITED */
+  .cited-section {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+  }
+
+  .cited-list {
+    list-style: none;
+    counter-reset: cite-counter;
+  }
+
+  .cited-list li {
+    counter-increment: cite-counter;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.8;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .cited-list li::before {
+    content: '[' counter(cite-counter) ']';
+    color: var(--gold);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    padding-top: 0.1rem;
+    min-width: 2.5rem;
+  }
+
+  .cited-list li em { color: var(--silver); font-style: italic; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    color: var(--dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+  }
+
+  /* DIVIDER */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3rem 0;
+    color: var(--dim);
+    font-size: 0.8rem;
+  }
+
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border));
+  }
+
+  .ornament::after {
+    background: linear-gradient(to left, transparent, var(--border));
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .theories-grid { grid-template-columns: 1fr; }
+    .connections-grid { grid-template-columns: 1fr; }
+    .conclusion-cards { grid-template-columns: 1fr; }
+    .theory-card { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Metaphysics // PHI 12</a>
+  <ul class="nav-links">
+    <li><a href="#question">The Question</a></li>
+    <li><a href="#theories">Theories</a></li>
+    <li><a href="#truman">The Truman Show</a></li>
+    <li><a href="#analysis">Analysis</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#cited">Works Cited</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+
+  <p class="hero-eyebrow">Grade 12 Philosophy — Metaphysics Unit</p>
+  <h1 class="hero-title">
+    What Is<br><em>Real?</em>
+  </h1>
+  <p class="hero-subtitle">An inquiry into the nature of reality — physical, mental, or both</p>
+  <div class="hero-divider"></div>
+  <p class="hero-question">Materialism &nbsp;·&nbsp; Property Dualism &nbsp;·&nbsp; The Truman Show</p>
+
+  <div class="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- THE QUESTION -->
+<section id="question">
+  <p class="section-label">01 — The Central Question</p>
+  <h2 class="section-title">Is Reality <em>Physical</em>,<br>Mental, or Both?</h2>
+  <p class="section-body">
+    Metaphysics is the branch of philosophy concerned with the most fundamental nature of existence. At its core lies one of the oldest and most debated questions in human thought: what is reality ultimately made of? Is the universe, at its deepest level, composed entirely of physical matter? Or does consciousness — the mind, the inner life — occupy a separate, irreducible place in the fabric of what exists?
+  </p>
+
+  <div class="question-block">
+    <p class="question-text">"If everything you have ever seen, touched, or known was constructed for you — would it still be real?"</p>
+  </div>
+
+  <p class="section-body">
+    This question is not merely academic. It touches on who we are, how we know what we know, and whether the world we experience corresponds to anything beyond our own minds. Two major philosophical positions — <strong style="color:var(--white)">Materialism</strong> and <strong style="color:var(--white)">Property Dualism</strong> — offer sharply different answers. And perhaps no modern cultural text dramatises this question more vividly than Peter Weir's 1998 film, <em style="color:var(--gold)">The Truman Show</em>.
+  </p>
+</section>
+
+<!-- THEORIES -->
+<div class="section-full" id="theories">
+  <div class="section-inner">
+    <p class="section-label">02 — The Philosophical Theories</p>
+    <h2 class="section-title">Two Answers to<br>One <em>Question</em></h2>
+  </div>
+
+  <div class="theories-grid" style="max-width:1100px;margin:3rem auto;padding:0 2rem;">
+
+    <!-- MATERIALISM -->
+    <div class="theory-card materialism">
+      <div class="theory-number">01</div>
+      <span class="theory-tag">Theory One</span>
+      <h3 class="theory-name">Materialism</h3>
+      <p class="theory-philosopher">Thomas Hobbes · Daniel Dennett · Patricia Churchland</p>
+      <p class="theory-def">"Everything that exists is physical. The mind is nothing more than the brain in motion."</p>
+      <p class="theory-body">
+        Materialism — also called physicalism — holds that reality consists entirely of physical matter and energy. There is no immaterial soul, no non-physical consciousness, no ghost in the machine. Mental states such as emotions, thoughts, and perceptions are simply brain states: complex electrochemical processes occurring in the nervous system.
+      </p>
+      <p class="theory-body" style="margin-top:1rem;">
+        For the materialist, when neuroscientists fully map the brain, there will be no mystery left — consciousness will be explained entirely in physical terms. The experience of seeing red, feeling joy, or fearing death is, at bottom, nothing but neurons firing.
+      </p>
+      <div class="theory-key">
+        <p class="theory-key-label">Core Claim</p>
+        <p class="theory-key-text">Reality = Physical matter only. Mind = Brain. There is no separate mental substance.</p>
+      </div>
+      <div class="theory-key" style="margin-top:1rem;">
+        <p class="theory-key-label">Key Strength</p>
+        <p class="theory-key-text">Aligns with modern science. Every mental event correlates with a measurable brain event.</p>
+      </div>
+      <div class="theory-key" style="margin-top:1rem;">
+        <p class="theory-key-label">Key Challenge</p>
+        <p class="theory-key-text">The "hard problem" of consciousness: how does physical matter give rise to subjective experience?</p>
+      </div>
+    </div>
+
+    <!-- PROPERTY DUALISM -->
+    <div class="theory-card dualism">
+      <div class="theory-number">02</div>
+      <span class="theory-tag">Theory Two</span>
+      <h3 class="theory-name">Property Dualism</h3>
+      <p class="theory-philosopher">David Chalmers · Frank Jackson · Thomas Nagel</p>
+      <p class="theory-def">"There is only one substance — the physical — but it has two irreducibly different kinds of properties."</p>
+      <p class="theory-body">
+        Property Dualism agrees with Materialism that there is only one type of substance in the world — physical matter. However, it argues that physical substance has two fundamentally different kinds of properties: physical properties (measurable, observable) and mental properties (subjective, experiential).
+      </p>
+      <p class="theory-body" style="margin-top:1rem;">
+        Mental properties — what philosophers call <em>qualia</em> — cannot be fully reduced to or explained by physical properties. The redness of red, the painfulness of pain, the felt quality of any experience, are real features of the world that go beyond what physics can describe.
+      </p>
+      <div class="theory-key">
+        <p class="theory-key-label">Core Claim</p>
+        <p class="theory-key-text">One substance (physical), two kinds of properties. Mental properties are real but non-reducible.</p>
+      </div>
+      <div class="theory-key" style="margin-top:1rem;">
+        <p class="theory-key-label">Key Strength</p>
+        <p class="theory-key-text">Takes consciousness seriously without invoking a separate soul or immaterial substance.</p>
+      </div>
+      <div class="theory-key" style="margin-top:1rem;">
+        <p class="theory-key-label">Key Challenge</p>
+        <p class="theory-key-text">How do non-physical mental properties interact with or emerge from purely physical ones?</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- QUOTE 1 -->
+<div class="quote-banner">
+  <span class="quote-mark">"</span>
+  <blockquote>
+    "There is no reason to think that the physical facts about the world are not all the facts there are — yet something is left out."
+    <cite>— David Chalmers, The Conscious Mind (1996)</cite>
+  </blockquote>
+</div>
+
+<!-- TRUMAN SHOW -->
+<div class="truman-section section-full" id="truman">
+  <div class="truman-header">
+    <p class="section-label" style="justify-content:center;">03 — The Cultural Text</p>
+    <h2 class="film-title">The <span>Truman</span> Show</h2>
+    <p class="film-meta">Dir. Peter Weir · 1998 · Paramount Pictures</p>
+    <p class="film-synopsis">
+      Truman Burbank has lived his entire life inside a massive television set — a perfectly constructed artificial world called Seahaven. Every person around him is an actor. Every weather event is manufactured. He has never left. He has never known. Until, slowly, he begins to notice the cracks.
+    </p>
+  </div>
+
+  <div class="connections-grid" style="max-width:1100px;margin:0 auto;padding:0 2rem;">
+
+    <div class="connection-card">
+      <span class="connection-icon">🌐</span>
+      <p class="connection-theory">Connects to — Materialism</p>
+      <h4 class="connection-title">The Constructed Physical World</h4>
+      <p class="connection-body">
+        Seahaven is entirely physical — sets, cameras, actors, lighting rigs. From a materialist perspective, Truman's reality is real in every physical sense. He interacts with matter. His brain processes genuine physical stimuli. The materialist would argue his experiences are no less real because the physical causes were engineered. Reality is what the physical world delivers to the brain — and it did.
+      </p>
+    </div>
+
+    <div class="connection-card">
+      <span class="connection-icon">🧠</span>
+      <p class="connection-theory">Connects to — Property Dualism</p>
+      <h4 class="connection-title">The Subjective Interior</h4>
+      <p class="connection-body">
+        Truman's love for Sylvia — a woman he briefly met and was separated from — persists despite every attempt by the show's producers to erase it. His longing, his grief, his suspicion cannot be scripted or controlled. These subjective mental properties, the property dualist would argue, are irreducible to the physical facts of the set. His inner life escapes the physical construction entirely.
+      </p>
+    </div>
+
+    <div class="connection-card">
+      <span class="connection-icon">🚪</span>
+      <p class="connection-theory">The Climactic Question</p>
+      <h4 class="connection-title">The Door at the Edge of the World</h4>
+      <p class="connection-body">
+        When Truman reaches the painted sky and finds the door, he faces the film's central metaphysical moment: is the world he steps into more real than the one he leaves? The film refuses a simple answer. Both worlds are physical. But only one was chosen freely. His act of stepping through is an assertion that subjective experience — consciousness, will, identity — is not reducible to physical circumstance.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- QUOTE 2 -->
+<div class="quote-banner">
+  <span class="quote-mark">"</span>
+  <blockquote>
+    "In case I don't see you — good afternoon, good evening, and good night."
+    <cite>— Truman Burbank, The Truman Show (1998)</cite>
+  </blockquote>
+</div>
+
+<!-- ANALYSIS TABLE -->
+<section id="analysis">
+  <p class="section-label">04 — Comparative Analysis</p>
+  <h2 class="section-title">Theory vs. Film:<br>A <em>Direct Comparison</em></h2>
+  <p class="section-body" style="margin-bottom:2.5rem;">
+    How does each philosophical position interpret the key moments and themes of The Truman Show?
+  </p>
+
+  <table class="analysis-table">
+    <thead>
+      <tr>
+        <th>Film Element</th>
+        <th>Materialist Reading</th>
+        <th>Property Dualist Reading</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Seahaven Island</td>
+        <td>A physical environment like any other. Truman's brain received real physical inputs. His reality was materially genuine.</td>
+        <td>Physical reality alone cannot account for what it felt like to live there — the warmth, joy, and later, the dread. These are non-reducible mental properties.</td>
+      </tr>
+      <tr>
+        <td>Truman's Love for Sylvia</td>
+        <td>A brain state produced by specific stimuli — her face, her words — encoded in neural pathways. Fully explainable in physical terms.</td>
+        <td>The qualia of longing — the specific, felt character of missing someone — cannot be captured by any brain scan. It is a mental property beyond the physical.</td>
+      </tr>
+      <tr>
+        <td>Christof's Control</td>
+        <td>He controls the physical world entirely — yet still cannot predict Truman's behaviour, because brains are complex physical systems.</td>
+        <td>He controls all physical properties but cannot control Truman's mental properties. Consciousness escapes his dominion — proof it is not reducible to physical facts.</td>
+      </tr>
+      <tr>
+        <td>The Final Door</td>
+        <td>Truman steps through one physical environment into another. Nothing metaphysically significant — just a change of physical context.</td>
+        <td>The act represents the irreducibility of free will and subjective identity. No physical script could generate that choice. It emerges from mental properties alone.</td>
+      </tr>
+      <tr>
+        <td>The Audience</td>
+        <td>Viewers watching physical images on physical screens — their emotional responses are complex brain states triggered by visual stimuli.</td>
+        <td>The audience's empathy for Truman — their felt concern for a person they know is fictional — illustrates mental properties emerging independently of physical reality.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion-section" id="conclusion">
+  <p class="section-label">05 — Conclusion</p>
+  <h2 class="section-title">So — What <em>Is</em> Real?</h2>
+  <p class="section-body">
+    Neither Materialism nor Property Dualism offers a fully satisfying answer on its own — and The Truman Show, perhaps deliberately, refuses to resolve the tension. What it offers instead is a dramatic demonstration of why the question matters.
+  </p>
+
+  <div class="conclusion-cards">
+    <div class="conclusion-card">
+      <p class="conclusion-verdict">If Materialism is true</p>
+      <p class="conclusion-stance">Reality is Physical</p>
+      <p class="conclusion-body">Seahaven was real. Truman's experiences were genuine brain events. The ethics of the show lie not in denying his reality, but in manipulating his physical environment without consent.</p>
+    </div>
+    <div class="conclusion-card">
+      <p class="conclusion-verdict">If Property Dualism is true</p>
+      <p class="conclusion-stance">Reality is Both</p>
+      <p class="conclusion-body">The physical world is real, but Truman's inner life — his consciousness, his longing, his will — possesses irreducible properties that no physical construction could contain or control.</p>
+    </div>
+    <div class="conclusion-card">
+      <p class="conclusion-verdict">What the film suggests</p>
+      <p class="conclusion-stance">Consciousness Matters</p>
+      <p class="conclusion-body">The Truman Show stakes its emotional power on the claim that subjective experience is not merely physical. Our instinct that Truman deserves freedom is itself a metaphysical claim about the irreducibility of the inner life.</p>
+    </div>
+  </div>
+
+  <div class="ornament">✦</div>
+
+  <p class="section-body">
+    The most honest philosophical answer may be that the question itself reveals something profound: we cannot step outside our own consciousness to verify what reality ultimately is. Like Truman, we can only press against the walls of our world and choose to walk through the door — trusting that what lies beyond is worth the uncertainty.
+  </p>
+</section>
+
+<!-- WORKS CITED -->
+<div class="cited-section section-full" id="cited">
+  <div class="section-inner">
+    <p class="section-label">06 — Works Cited</p>
+    <h2 class="section-title">References</h2>
+    <p class="section-body" style="margin-bottom:2.5rem;">MLA 9th Edition Format</p>
+
+    <ul class="cited-list">
+      <li>Chalmers, David J. <em>The Conscious Mind: In Search of a Fundamental Theory.</em> Oxford University Press, 1996.</li>
+      <li>Churchland, Patricia S. <em>Neurophilosophy: Toward a Unified Science of the Mind-Brain.</em> MIT Press, 1986.</li>
+      <li>Dennett, Daniel C. <em>Consciousness Explained.</em> Little, Brown and Company, 1991.</li>
+      <li>Hobbes, Thomas. <em>Leviathan.</em> 1651. Edited by C.B. Macpherson, Penguin Classics, 1985.</li>
+      <li>Jackson, Frank. "Epiphenomenal Qualia." <em>The Philosophical Quarterly,</em> vol. 32, no. 127, 1982, pp. 127–136.</li>
+      <li>Nagel, Thomas. "What Is It Like to Be a Bat?" <em>The Philosophical Review,</em> vol. 83, no. 4, 1974, pp. 435–450.</li>
+      <li>Weir, Peter, director. <em>The Truman Show.</em> Paramount Pictures, 1998.</li>
+      <li>Plato. <em>The Republic.</em> Translated by Desmond Lee, Penguin Classics, 2007. (Allegory of the Cave, Book VII)</li>
+      <li>Descartes, René. <em>Meditations on First Philosophy.</em> 1641. Translated by John Cottingham, Cambridge University Press, 1996.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-title">What Is Real? — A Metaphysical Inquiry</p>
+  <p class="footer-sub">Grade 12 Philosophy &nbsp;·&nbsp; Metaphysics Unit &nbsp;·&nbsp; 2025–2026</p>
+</footer>
+
+</body>
+</html>
